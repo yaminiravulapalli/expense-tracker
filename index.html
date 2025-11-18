@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PennyWise Dashboard</title>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="collapse-btn" id="collapseBtn" aria-label="Toggle sidebar">
+          <span class="collapse-icon">≡</span>
+        </button>
+
+        <h2 class="logo">PennyWise</h2>
+      </div>
+
+      <nav class="menu" id="menu">
+        <a class="menu-item active" data-key="dashboard">
+          <span class="icon">🏠</span>
+          <span class="label">Dashboard</span>
+        </a>
+        <a class="menu-item" data-key="transactions">
+          <span class="icon">📜</span>
+          <span class="label">Transactions</span>
+        </a>
+        <a class="menu-item" data-key="analytics">
+          <span class="icon">📈</span>
+          <span class="label">Analytics</span>
+        </a>
+        <a class="menu-item" data-key="wallet">
+          <span class="icon">💼</span>
+          <span class="label">Wallet</span>
+        </a>
+        <a class="menu-item" data-key="settings">
+          <span class="icon">⚙️</span>
+          <span class="label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="theme-toggle">
+          <span>🌞</span>
+          <label class="switch">
+            <input type="checkbox" id="themeSwitch" />
+            <span class="slider"></span>
+          </label>
+          <span>🌙</span>
+        </div>
+
+        <div class="profile-compact" id="profileCompact">
+          <img src="" alt="avatar" id="avatarImg" class="avatar"/>
+          <div class="profile-name" id="profileName">Guest</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      
+      <!-- TOP BAR -->
+      <header class="top">
+        <div class="left-top">
+          <h2>Dashboard Overview</h2>
+        </div>
+
+        <div class="right-top">
+          <input type="text" id="searchInput" placeholder="Search transactions..." />
+          <div class="profile" id="profile">
+            <button id="profileBtn" class="profile-btn">
+              <img src="" alt="avatar" id="profileAvatar" class="avatar"/>
+              <span id="profileLabel">Guest</span>
+              <span class="chev">▾</span>
+            </button>
+            <div class="profile-menu" id="profileMenu" aria-hidden="true">
+              <div class="pm-head">
+                <strong id="pmName">Guest</strong>
+                <small id="pmEmail">guest@PennyWise</small>
+              </div>
+              <ul>
+                <li id="openProfile">Profile</li>
+                <li id="openSettings">Settings</li>
+                <li id="logoutBtn">Logout</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- CARDS -->
+      <section class="cards">
+        <div class="card income">
+          <p>Total Income</p>
+          <h3 id="incomeVal">₹ 85,000</h3>
+        </div>
+        <div class="card expense">
+          <p>Total Expense</p>
+          <h3 id="expenseVal">₹ 52,200</h3>
+        </div>
+        <div class="card saving">
+          <p>Savings</p>
+          <h3 id="savingVal">₹ 32,800</h3>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts">
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Monthly Expense Trend</h3>
+          </div>
+          <canvas id="lineChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Category Breakdown</h3>
+          </div>
+          <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-header">
+            <h3>Expense Distribution</h3>
+          </div>
+          <canvas id="pieChart"></canvas>
+        </div>
+      </section>
+
+      <!-- FILTERS -->
+      <section class="filters">
+        <select id="monthFilter">
+          <option value="all">All Months</option>
+          <option value="jan">January</option>
+          <option value="feb">February</option>
+          <option value="mar">March</option>
+          <option value="apr">April</option>
+          <option value="may">May</option>
+          <option value="jun">June</option>
+        </select>
+
+        <select id="catFilter">
+          <option value="all">All Categories</option>
+          <option value="food">Food</option>
+          <option value="travel">Travel</option>
+          <option value="bills">Bills</option>
+          <option value="shopping">Shopping</option>
+          <option value="income">Income</option>
+        </select>
+
+        <button id="addTxBtn" class="btn-primary">+ Add Transaction</button>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="transactions" id="transactionList">
+        <!-- populated by JS -->
+      </section>
+    </main>
+  </div>
+
+  <!-- LOGIN / SIGNUP MODAL -->
+  <div class="modal-backdrop" id="authBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="close-modal" id="closeAuth">✕</button>
+
+      <div class="auth-forms">
+        <!-- LOGIN -->
+        <form id="loginForm" class="auth-form active">
+          <h2 id="authTitle">Welcome back</h2>
+          <p>Log in to access your PennyWise dashboard</p>
+
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPass" placeholder="Password" required />
+          <button type="submit" class="btn-primary">Log in</button>
+
+          <p class="small">Don't have an account? <a href="#" id="showSignup">Create one</a></p>
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="signupForm" class="auth-form">
+          <h2>Create account</h2>
+          <p>Start tracking your finances</p>
+
+          <input type="text" id="signupName" placeholder="Full name" required />
+          <input type="email" id="signupEmail" placeholder="Email" required />
+          <input type="password" id="signupPass" placeholder="Password" required />
+          <button type="submit" class="btn-primary">Sign up</button>
+
+          <p class="small">Already have an account? <a href="#" id="showLogin">Log in</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD TRANSACTION MODAL -->
+  <div class="modal-backdrop" id="txBackdrop" aria-hidden="true">
+    <div class="modal small" role="dialog" aria-modal="true">
+      <button class="close-modal" id="closeTx">✕</button>
+      <h3>Add transaction</h3>
+      <form id="txForm">
+        <input type="text" id="txName" placeholder="Title (e.g., Groceries)" required />
+        <input type="number" id="txAmount" placeholder="Amount (use negative for expense)" required />
+        <select id="txCat">
+          <option value="food">Food</option>
+          <option value="travel">Travel</option>
+          <option value="bills">Bills</option>
+          <option value="shopping">Shopping</option>
+          <option value="income">Income</option>
+        </select>
+        <select id="txMonth">
+          <option value="jan">Jan</option>
+          <option value="feb">Feb</option>
+          <option value="mar">Mar</option>
+          <option value="apr">Apr</option>
+          <option value="may">May</option>
+          <option value="jun">Jun</option>
+        </select>
+        <button class="btn-primary" type="submit">Add</button>
+      </form>
+    </div>
+    
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
